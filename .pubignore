@@ -1,0 +1,10 @@
+.dart_tool/
+build/
+.pub/
+.packages
+pubspec.lock
+analysis_options.yaml
+/test/
+example/.dart_tool/
+example/build/
+example/pubspec.lock

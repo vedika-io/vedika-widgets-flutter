@@ -1,0 +1,17 @@
+name: vedika_widgets
+description: Embeddable Vedika astrology widgets for Flutter (iOS, Android, Web) — themed, data-driven, one theme.json recolors everything.
+version: 0.1.1
+homepage: https://vedika.io
+issue_tracker: https://github.com/vedika-io/vedika-community/issues
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+flutter:
