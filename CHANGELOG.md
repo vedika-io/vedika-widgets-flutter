@@ -1,3 +1,9 @@
+## Unreleased
+
+## 0.1.2
+
+- The kit code is now MIT licensed.
+
 ## 0.1.1
 
 First public release.
