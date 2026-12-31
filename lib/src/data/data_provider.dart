@@ -60,7 +60,7 @@ class VedikaDataProvider {
   /// API key on your server; prod mode then works without [apiKey]. An [apiKey] is
   /// only accepted together with a [baseUrl] that is https, a relative path, or
   /// http://localhost / http://127.0.0.1 (throws [ArgumentError] otherwise).
-  /// A live secret key (`vk_live_`, `vk_ent_`) is always refused.
+  /// A live secret key (`vk_live_`, `vk_ent_`, `vk_admin_`) is always refused.
   VedikaDataProvider({
     String mode = 'sandbox',
     String? apiKey,
@@ -90,7 +90,7 @@ class VedikaDataProvider {
   }
 
   // Anyone who installs the app can read it, so a live key belongs on the customer's server.
-  static final RegExp _liveSecretKey = RegExp(r'^\s*vk_(live|ent)_', caseSensitive: false);
+  static final RegExp _liveSecretKey = RegExp(r'vk_(live|ent|admin)_', caseSensitive: false);
   static final RegExp _keySafeBase = RegExp(r'^(https://|/(?!/)|http://(localhost|127\.0\.0\.1)(:\d+)?(/|$))', caseSensitive: false);
 
   static String _base(String? url) {

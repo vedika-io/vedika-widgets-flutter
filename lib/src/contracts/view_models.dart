@@ -759,9 +759,10 @@ ListVM _adaptPanchang(Map<String, dynamic> d) {
   row('Rahu Kaal', span(_get(mu, 'rahu_kaal') ?? d['rahu_kaal']));
   row('Gulika Kaal', span(_get(mu, 'gulika_kaal') ?? d['gulika_kaal']));
 
-  // str(d.date) || (d.datetime ? String(d.datetime).slice(0, 10) : undefined)
+  // str(d.date) || str(d.dayBasis?.date) || (d.datetime ? String(d.datetime).slice(0, 10) : undefined)
+  // datetime is UTC: from midnight to 05:30 in India it names the day before the one answered for.
   final datetime = d['datetime'];
-  String? subtitle = _str(d['date']);
+  String? subtitle = _str(d['date']) ?? _str(_get(d['dayBasis'], 'date'));
   if (subtitle == null || subtitle.isEmpty) {
     if (_truthy(datetime)) {
       final s = _jsString(datetime);
@@ -780,8 +781,9 @@ TimingVM _adaptChoghadiya(Map<String, dynamic> d) {
   final bands = <TimingBand>[];
   for (final p in periods) {
     final c = _isObject(_get(p, 'choghadiya')) ? _get(p, 'choghadiya') : const <String, dynamic>{};
-    final a = _clockOf(_get(p, 'start'));
-    final b = _clockOf(_get(p, 'end'));
+    // startsAt and endsAt carry the place's offset. start and end are UTC, which would print the viewer's own clock.
+    final a = _clockOf(_or(_get(p, 'startsAt'), _get(p, 'start')));
+    final b = _clockOf(_or(_get(p, 'endsAt'), _get(p, 'end')));
     final label = _jsString(_or(_or(_or(_get(c, 'name'), _get(p, 'name')), _get(p, 'period')), ''));
     final range = (a != null && a.isNotEmpty && b != null && b.isNotEmpty) ? '$a–$b' : '';
     if (label.isEmpty || range.isEmpty) continue;

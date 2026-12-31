@@ -4,7 +4,7 @@ Nine ready-made astrology widgets for iOS, Android and web: horoscope, panchang,
 phase, numerology, tarot, birth chart and compatibility. They take your colours and font, have a light and a
 dark theme, and need no key to try.
 
-Version 0.1.2. Needs Flutter 3.27 or newer.
+Version 0.1.3. Needs Flutter 3.27 or newer.
 
 ## Start in five minutes
 
@@ -16,7 +16,7 @@ dependencies:
   vedika_widgets:
     git:
       url: https://github.com/vedika-io/vedika-widgets-flutter.git
-      ref: v0.1.2
+      ref: v0.1.3
 ```
 
 **2. Run** `flutter pub get`.
@@ -143,8 +143,8 @@ the word Vedika does not appear in loading or error messages either. The kit cod
 ## Go live: keep the key on your server
 
 Anyone who installs an app can read what is inside it, so your Vedika key must stay on your server. The app
-calls your server, and your server adds the key. The kit helps: a key that starts with `vk_live_` or `vk_ent_`
-is refused before any request is sent.
+calls your server, and your server adds the key. The kit helps: a key that starts with `vk_live_`, `vk_ent_` or
+`vk_admin_` is refused before any request is sent.
 
 An app you ship needs a Vedika plan; trying the widgets on the free sandbox does not.
 
@@ -227,7 +227,7 @@ final provider = CustomerDataProvider(
 ## Run the example
 
 ```sh
-git clone --branch v0.1.2 https://github.com/vedika-io/vedika-widgets-flutter.git
+git clone --branch v0.1.3 https://github.com/vedika-io/vedika-widgets-flutter.git
 cd vedika-widgets-flutter/example
 flutter create --project-name vedika_widgets_example --platforms ios,android,web .
 flutter run                            # all nine widgets
